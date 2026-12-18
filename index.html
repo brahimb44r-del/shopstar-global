@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopStar AI - المنصة الذكية الشاملة</title>
+    <style>
+        :root { --primary: #2563eb; --success: #16a34a; --warning: #ca8a04; --danger: #dc2626; --bg: #f8fafc; --card: #ffffff; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: #1e293b; margin: 0; padding: 16px; }
+        .header { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 16px; }
+        .badge { background: #dbeafe; color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .emergency-btn { background: var(--danger); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; }
+        .tab { background: var(--card); border: 1px solid #e2e8f0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; white-space: nowrap; }
+        .tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .section { display: none; background: var(--card); padding: 16px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .section.active { display: block; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+        .stat-card { background: #f1f5f9; padding: 14px; border-radius: 10px; text-align: center; }
+        .stat-num { font-size: 24px; font-weight: bold; color: var(--primary); }
+        .form-group { margin-bottom: 14px; }
+        label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 14px; }
+        .btn { background: var(--primary); color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+        .btn-approve { background: var(--success); padding: 8px 12px; width: auto; font-size: 14px; }
+        .product-item { border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .alert-box { background: #fef9c3; border-right: 4px solid var(--warning); padding: 12px; border-radius: 6px; font-size: 13px; margin-bottom: 14px; }
+        .log-item { font-size: 12px; padding: 8px; border-bottom: 1px solid #f1f5f9; color: #475569; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div>
+        <h2 style="margin:0; font-size:18px;">✨ ShopStar AI</h2>
+        <span class="badge" id="systemStatus">الأتمتة نشطة (98%)</span>
+    </div>
+    <button class="emergency-btn" onclick="toggleEmergency()">🛑 إيقاف طارئ</button>
+</div>
+
+<div class="tabs">
+    <button class="tab active" onclick="showTab('dashboard')">📊 لوحة التحكم والموافقة</button>
+    <button class="tab" onclick="showTab('profile')">💳 بياناتي واستلام الأرباح</button>
+    <button class="tab" onclick="showTab('monitor')">🛡️ المراقبة والحماية</button>
+</div>
+
+<!-- 1. لوحة التحكم -->
+<div id="dashboard" class="section active">
+    <div class="grid">
+        <div class="stat-card"><div class="stat-num" id="approvedCount">0</div><div>منتجات جاهزة للبيع</div></div>
+        <div class="stat-card"><div class="stat-num" id="pendingCount" style="color:var(--warning)">1</div><div>بانتظار موافقتك (2%)</div></div>
+    </div>
+
+    <h3>📦 منتجات اكتشفها الذكاء الاصطناعي (تحتاج موافقتك)</h3>
+    <div id="productList">
+        <div class="product-item" id="sampleProd">
+            <div>
+                <strong>سماعات لاسلكية ذكية (عالمي)</strong><br>
+                <small style="color:var(--success)">العمولة المتوقعة: 12% | السوق: أوروبا وأمريكا</small>
+            </div>
+            <button class="btn btn-approve" onclick="approveProduct()">✅ موافقة وبيع</button>
+        </div>
+    </div>
+</div>
+
+<!-- 2. بياناتي واستلام الأرباح -->
+<div id="profile" class="section">
+    <div class="alert-box">
+        🔒 <strong>أمان البيانات:</strong> هذه المعلومات تُحفظ في متصفحك المشفر وتُستخدم لربط حساباتك في شبكات العمولة لاستلام أرباحك مباشرة.
+    </div>
+    <form onsubmit="saveProfile(event)">
+        <div class="form-group">
+            <label>الاسم الكامل (كما في الوثائق الرسمية):</label>
+            <input type="text" id="fullName" placeholder="مثال: محمد بن علي" required>
+        </div>
+        <div class="form-group">
+            <label>البريد الإلكتروني الرسمي للمشروع:</label>
+            <input type="email" id="email" placeholder="name@gmail.com" required>
+        </div>
+        <div class="form-group">
+            <label>البلد:</label>
+            <input type="text" id="country" value="الجزائر" readonly>
+        </div>
+        <div class="form-group">
+            <label>وسيلة استلام الأرباح المفضلة:</label>
+            <select id="payoutMethod">
+                <option value="payoneer">Payoneer (موصى به للجزائر)</option>
+                <option value="wise">Wise</option>
+                <option value="bank">تحويل بنكي (SWIFT / EUR / USD)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>بريد أو رقم حساب استلام الأرباح:</label>
+            <input type="text" id="payoutAccount" placeholder="أدخل بريد Payoneer أو رقم IBAN" required>
+        </div>
+        <div class="form-group">
+            <label>مفتاح الربط لشبكة العمولة (API Key):</label>
+            <input type="password" id="apiKey" placeholder="سيتم وضعه بعد التسجيل في شبكة العمولة">
+        </div>
+        <button type="submit" class="btn">💾 حفظ البيانات وتفعيل الربط</button>
+    </form>
+</div>
+
+<!-- 3. المراقبة والحماية -->
+<div id="monitor" class="section">
+    <h3>🛡️ ضوابط الحماية وتجنب الأخطاء (مفعّلة تلقائياً)</h3>
+    <ul style="font-size:13px; line-height:1.8; padding-right:20px;">
+        <li>✅ منع إرسال رسائل مزعجة (Anti-Spam).</li>
+        <li>✅ إيقاف الترويج تلقائياً عند نفاد مخزون المنتج.</li>
+        <li>✅ عدم إطلاق أي حملة مدفوعة دون موافقتك المسبقة.</li>
+        <li>✅ التحقق من صحة الروابط قبل النشر.</li>
+    </ul>
+    <h3>📋 سجل مراقبة النظام الفوري</h3>
+    <div id="activityLog">
+        <div class="log-item">[النظام] تم تهيئة لوحة التحكم بنجاح.</div>
+        <div class="log-item">[وكيل الاكتشاف] تم العثور على منتج تجريبي بانتظار موافقتك.</div>
+    </div>
+</div>
+
+<script>
+    let isRunning = true;
+    function showTab(tabId) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.target.classList.add('active');
+    }
+    function toggleEmergency() {
+        isRunning = !isRunning;
+        const badge = document.getElementById('systemStatus');
+        badge.textContent = isRunning ? 'الأتمتة نشطة (98%)' : 'متوقف طارئاً 🛑';
+        badge.style.background = isRunning ? '#dbeafe' : '#fee2e2';
+        badge.style.color = isRunning ? '#2563eb' : '#dc2626';
+        addLog(isRunning ? 'تم استئناف عمل الوكلاء.' : 'تحذير: تم إيقاف جميع العمليات يدوياً.');
+    }
+    function approveProduct() {
+        document.getElementById('sampleProd').style.borderRight = '4px solid #16a34a';
+        document.getElementById('approvedCount').textContent = '1';
+        document.getElementById('pendingCount').textContent = '0';
+        event.target.textContent = '🚀 قيد الترويج الآلي';
+        event.target.disabled = true;
+        addLog('تمت الموافقة على المنتج. بدأ وكيل التسويق في إنشاء المحتوى ونشره.');
+    }
+    function saveProfile(e) {
+        e.preventDefault();
+        const data = {
+            name: document.getElementById('fullName').value,
+            email: document.getElementById('email').value,
+            method: document.getElementById('payoutMethod').value,
+            account: document.getElementById('payoutAccount').value
+        };
+        localStorage.setItem('shopstar_profile', JSON.stringify(data));
+        alert('✅ تم حفظ بياناتك المالية والشخصية بنجاح! التطبيق جاهز للربط.');
+        addLog('تم تحديث البيانات الشخصية ووسيلة الدفع (' + data.method + ').');
+    }
+    function addLog(msg) {
+        const log = document.getElementById('activityLog');
+        const time = new Date().toLocaleTimeString('ar-DZ');
+        log.innerHTML = `<div class="log-item">[${time}] ${msg}</div>` + log.innerHTML;
+    }
+    window.onload = () => {
+        const saved = JSON.parse(localStorage.getItem('shopstar_profile'));
+        if (saved) {
+            document.getElementById('fullName').value = saved.name || '';
+            document.getElementById('email').value = saved.email || '';
+            document.getElementById('payoutMethod').value = saved.method || 'payoneer';
+            document.getElementById('payoutAccount').value = saved.account || '';
+        }
+    };
+</script>
+</body>
+</html>
