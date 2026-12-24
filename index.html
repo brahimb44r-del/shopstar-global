@@ -79,31 +79,30 @@
 const ADMITAD_LINK = "https://rzekl.com" + "/g/" + "1e8d114494c897ca0dfc16525dc3e8/";
 const IMG_CDN = "https://ae01" + ".alicdn.com" + "/kf/";
 const products = [
-    
-    // المنتج 1 (k1): قطاعة الخضروات الكهربائية اللاسلكية
-{ category: "kitchen", img: "k1.jpg", title: "Wireless Electric Vegetable Chopper", desc: "USB rechargeable mini garlic & veggie cutter for fast meal prep", price: "€14.90", rating: "★ 4.9 (10,000+ Sold)", tag: "AliExpress Choice", link: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-wireless-electric-vegetable-chopper.html?SortType=total_tranpro_desc") },
+  // المنتج 1 (k1): قطاعة الخضروات الكهربائية اللاسلكية
+  { category: "kitchen", img: "k1.jpg", title: "Wireless Electric Vegetable Chopper", desc: "USB rechargeable mini garlic & veggie cutter for fast meal prep", price: "€14.90", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-wireless-electric-vegetable-chopper.html?SortType=total_tranpro_desc") },
 
-// المنتج 2 (k2): بخاخ زيت الزيتون الزجاجي 2 في 1
-{ category: "kitchen", img: "k2.jpg", title: "2-in-1 Glass Olive Oil Sprayer & Dispenser", desc: "Leak-proof fine mist oil bottle ideal for air fryer, baking & salads", price: "€11.50", rating: "★ 4.9 (10,000+ Sold)", tag: "Best Seller", link: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-2-in-1-glass-olive-oil-sprayer.html?SortType=total_tranpro_desc") },
+  // المنتج 2 (k2): بخاخ زيت الزيتون الزجاجي 2 في 1
+  { category: "kitchen", img: "k2.jpg", title: "2-in-1 Glass Olive Oil Sprayer & Dispenser", desc: "Leak-proof fine mist oil bottle ideal for air fryer, baking & salads", price: "€11.50", rating: "★ 4.9 (10,000+ Sold)", store: "Best Seller", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-2-in-1-glass-olive-oil-sprayer.html?SortType=total_tranpro_desc") },
 
-// المنتج 3 (k3): ميزان المطبخ الرقمي عالي الدقة
-{ category: "kitchen", img: "k3.jpg", title: "High-Precision Digital Kitchen Food Scale", desc: "USB rechargeable stainless steel scale with LCD display for cooking & baking", price: "€13.99", rating: "★ 4.8 (5,000+ Sold)", tag: "Top Rated", link: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-digital-kitchen-food-scale-rechargeable.html?SortType=total_tranpro_desc") },
+  // المنتج 3 (k3): ميزان المطبخ الرقمي عالي الدقة
+  { category: "kitchen", img: "k3.jpg", title: "High-Precision Digital Kitchen Food Scale", desc: "USB rechargeable stainless steel scale with LCD display for cooking & baking", price: "€13.99", rating: "★ 4.8 (5,000+ Sold)", store: "Top Rated", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-digital-kitchen-food-scale-rechargeable.html?SortType=total_tranpro_desc") },
 
-// المنتج 4 (k4): مقياس حرارة الطعام الرقمي الفوري
-{ category: "kitchen", img: "k4.jpg", title: "Instant-Read Digital Meat Thermometer", desc: "Waterproof backlit food thermometer for BBQ, air fryer, grill & baking", price: "€10.99", rating: "★ 4.9 (10,000+ Sold)", tag: "AliExpress Choice", link: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-instant-read-digital-meat-thermometer.html?SortType=total_tranpro_desc") },
+  // المنتج 4 (k4): مقياس حرارة الطعام الرقمي الفوري
+  { category: "kitchen", img: "k4.jpg", title: "Instant-Read Digital Meat Thermometer", desc: "Waterproof backlit food thermometer for BBQ, air fryer, grill & baking", price: "€10.99", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-instant-read-digital-meat-thermometer.html?SortType=total_tranpro_desc") },
 
-// المنتج 5 (k5): جهاز تفريغ الهواء لحفظ الأطعمة (الرابط المباشر المعتمد)
-{ category: "kitchen", img: "k5.jpg", title: "Dual Pump Automatic Vacuum Food Sealer", desc: "Keeps meat, vegetables, and dry goods fresh up to 5x longer without freezer burn", price: "€54.00", rating: "★ 4.9 (5,000+ Sold)", tag: "Best Seller", link: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/item/1005013820677156.html") },
+  // المنتج 5 (k5): جهاز تفريغ الهواء لحفظ الأطعمة (الرابط المباشر المعتمد)
+  { category: "kitchen", img: "k5.jpg", title: "Dual Pump Automatic Vacuum Food Sealer", desc: "Keeps meat, vegetables, and dry goods fresh up to 5x longer without freezer burn", price: "€54.00", rating: "★ 4.9 (5,000+ Sold)", store: "Best Seller", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/item/1005013820677156.html") },
 
-// المنتج 6 (k6): جهاز تقطيع وتقشير الخضروات متعدد الوظائف
-{ category: "kitchen", img: "k6.jpg", title: "Multifunctional Vegetable Slicer & Mandoline Cutter", desc: "Safe stainless steel chopper & grater with container for effortless salad prep", price: "€18.50", rating: "★ 4.8 (10,000+ Sold)", tag: "Best Seller", link: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-multifunctional-vegetable-slicer-chopper.html?SortType=total_tranpro_desc") },
+  // المنتج 6 (k6): جهاز تقطيع وتقشير الخضروات متعدد الوظائف
+  { category: "kitchen", img: "k6.jpg", title: "Multifunctional Vegetable Slicer & Mandoline Cutter", desc: "Safe stainless steel chopper & grater with container for effortless salad prep", price: "€18.50", rating: "★ 4.8 (10,000+ Sold)", store: "Best Seller", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-multifunctional-vegetable-slicer-chopper.html?SortType=total_tranpro_desc") },
 
-    { cat: "Home", title: "Cordless Wet & Dry Smart Floor Washer", desc: "Self-cleaning cordless vacuum mop with hot wash drying and edge-to-edge cleaning.", price: "€268.26", rating: "★ 4.8 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "S0cff2fbf66d6458a927fcf200fbede3aI.jpg_480x480q75.jpg", url: ADMITAD_LINK },
-    { cat: "Home", title: "Pure Sine Wave Power Inverter (12V/24V to 220V)", desc: "Heavy-duty portable power converter for home backup, solar systems, and camping.", price: "€53.05", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "S3dee504f399748f39b8332b25fcb64dbp.jpg_480x480q75.jpg", url: ADMITAD_LINK },
-    { cat: "Car", title: "4-in-1 Car Jump Starter & Air Compressor", desc: "Portable 12V emergency battery booster with digital tire inflator and LED flashlight.", price: "€47.90", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "Sdcaffd65892d4e78a98c032a85aaa3cen.jpg_480x480q75.jpg", url: ADMITAD_LINK },
-    { cat: "Tech", title: "Waterproof Helmet Bluetooth Intercom Headset", desc: "Long-range group communication system with clear noise-cancelling stereo audio.", price: "€30.41", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "S0c9e2ad19a574097a18a838be2e0764ao.jpg_480x480q75.jpg", url: ADMITAD_LINK }
+  // باقي منتجات المنزل والسيارة والتقنية
+  { category: "home", title: "Cordless Wet & Dry Smart Floor Washer", desc: "Self-cleaning cordless vacuum mop with hot wash drying and edge-to-edge cleaning.", price: "€268.26", rating: "★ 4.8 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "S0cff2fbt66d6458a927fcf300fbode3al.jpg_480x480q75.jpg", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-cordless-wet-dry-smart-floor-washer.html?SortType=total_tranpro_desc") },
+  { category: "home", title: "Pure Sine Wave Power Inverter (12V/24V to 220V)", desc: "Heavy-duty portable power converter for home backup, solar systems, and camping.", price: "€63.05", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "S3dee504f399748f3908332b25fcb64dbp.jpg_480x480q75.jpg", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-pure-sine-wave-power-inverter-220v.html?SortType=total_tranpro_desc") },
+  { category: "car", title: "4-in-1 Car Jump Starter & Air Compressor", desc: "Portable 12V emergency battery booster with digital tire inflator and LED flashlight.", price: "€47.00", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "Sdcaffd65892d4e78a98c032a85aaa3cen.jpg_480x480q75.jpg", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-car-jump-starter-air-compressor.html?SortType=total_tranpro_desc") },
+  { category: "tech", title: "Waterproof Helmet Bluetooth Intercom Headset", desc: "Long-range group communication system with clear noise-cancelling stereo audio.", price: "€30.41", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "S0c9e2ad19a574097a18a8338e2e0764ao.jpg_480x480q75.jpg", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-motorcycle-helmet-bluetooth-intercom.html?SortType=total_tranpro_desc") }
 ];
-
 function render(cat) {
     const list = cat === 'ALL' ? products : products.filter(p => p.cat === cat);
     document.getElementById('grid').innerHTML = list.map(p =>
