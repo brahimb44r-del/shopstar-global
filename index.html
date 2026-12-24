@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartKitchenKits | Best Smart Kitchen Gadgets, Home & Tech Deals</title>
-    <meta name="description" content="Discover top-rated smart kitchen gadgets, modern cooking tools, smart home appliances, and tech deals from verified global suppliers.">
+    <title>SmartKitchenKits | Best Smart Kitchen Gadgets, Home, Tech & Software Deals</title>
+    <meta name="description" content="Discover top-rated smart kitchen gadgets, flash bundle deals, modern home appliances, and AI software deals from verified global suppliers.">
     <meta name="google-site-verification" content="CXkvh_Bg54P5RQMgWfxpoq7et-svj_dbWq4mAFNKA" />
     <meta name="verify-admitad" content="47ce7730-164d-414b-8aae-da2b1c277d5d" />
     <meta name="mitgo-verification" content="ff8271fd-afe1-4ead-a36a-5d29eb46a23e" />
     <style>
-        :root { --primary: #2563eb; --dark: #0f172a; --bg: #f8fafc; --card: #ffffff; --accent: #16a34a; }
+        :root { --primary: #2563eb; --dark: #0f172a; --bg: #f8fafc; --card: #ffffff; --accent: #16a34a; --hot: #dc2626; }
         body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--dark); margin: 0; padding: 0; }
         header { background: var(--dark); color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
         header h1 { margin: 0; font-size: 20px; }
@@ -19,18 +19,22 @@
         .filters { display: flex; gap: 8px; padding: 18px 20px 0; overflow-x: auto; max-width: 1100px; margin: auto; }
         .filter-btn { background: white; border: 1px solid #cbd5e1; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 13px; white-space: nowrap; }
         .filter-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .filter-btn.hot-btn { border-color: #fca5a5; color: var(--hot); }
+        .filter-btn.hot-btn.active { background: var(--hot); color: white; border-color: var(--hot); }
         .container { max-width: 1100px; margin: 20px auto; padding: 0 16px 40px; }
         .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
         .card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between; }
         .card img { width: 100%; height: 200px; object-fit: contain; background: #fff; padding: 10px; box-sizing: border-box; border-bottom: 1px solid #f1f5f9; }
         .card-body { padding: 14px; }
         .store-tag { display: inline-block; background: #eff6ff; color: var(--primary); font-size: 11px; font-weight: bold; padding: 3px 8px; border-radius: 4px; margin-bottom: 6px; }
+        .store-tag.hot { background: #fef2f2; color: var(--hot); }
         .rating { font-size: 12px; color: #d97706; font-weight: bold; margin-bottom: 6px; }
         .card-title { font-size: 15px; font-weight: bold; margin: 0 0 6px; line-height: 1.4; }
         .card-desc { font-size: 13px; color: #64748b; margin: 0; line-height: 1.4; }
         .card-footer { padding: 12px 14px; background: #f8fafc; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
         .price { font-size: 17px; font-weight: bold; }
         .buy-btn { background: var(--accent); color: white; text-decoration: none; padding: 9px 15px; border-radius: 8px; font-weight: bold; font-size: 13px; }
+        .buy-btn.hot-cta { background: var(--hot); }
         footer { text-align: center; padding: 24px 20px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; background: white; line-height: 1.6; }
     </style>
 </head>
@@ -41,20 +45,22 @@
 </header>
 <section class="hero">
     <h2>Smart Kitchen Gadgets & Modern Home Deals</h2>
-    <p>Carefully curated smart kitchen tools, time-saving cooking appliances, and top-rated global gadgets with worldwide shipping.</p>
+    <p>Carefully curated smart kitchen tools, flash bundle discounts, top-rated global gadgets, and creator AI software.</p>
 </section>
 <div class="filters">
-    <button class="filter-btn active" onclick="filterItems('ALL', this)">All Deals (10)</button>
-    <button class="filter-btn" onclick="filterItems('Kitchen', this)">Smart Kitchen (6)</button>
-    <button class="filter-btn" onclick="filterItems('Home', this)">Smart Home</button>
-    <button class="filter-btn" onclick="filterItems('Tech', this)">Gadgets & Tech</button>
-    <button class="filter-btn" onclick="filterItems('Car', this)">Car & Travel</button>
+    <button class="filter-btn active" onclick="filterItems('ALL', this)">All Deals (14)</button>
+    <button class="filter-btn hot-btn" onclick="filterItems('deals', this)">🔥 Hot Deals & Bundles</button>
+    <button class="filter-btn" onclick="filterItems('kitchen', this)">Smart Kitchen (6)</button>
+    <button class="filter-btn" onclick="filterItems('software', this)">💻 AI & Software</button>
+    <button class="filter-btn" onclick="filterItems('home', this)">Smart Home</button>
+    <button class="filter-btn" onclick="filterItems('tech', this)">Gadgets & Tech</button>
+    <button class="filter-btn" onclick="filterItems('car', this)">Car & Travel</button>
 </div>
 <main class="container">
     <div class="products-grid" id="grid"></div>
 </main>
-    <section style="max-width: 1100px; margin: 20px auto 40px; padding: 24px; background: white; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
-    <h2 style="margin-top: 0; font-size: 20px; color: #0f172a;">Frequently Asked Questions About Smart Kitchen Gadgets</h2>
+<section style="max-width: 1100px; margin: 20px auto 40px; padding: 24px; background: white; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+    <h2 style="margin-top: 0; font-size: 20px; color: #0f172a;">Frequently Asked Questions About Smart Kitchen Gadgets & Deals</h2>
     
     <div style="margin-bottom: 16px;">
         <h3 style="font-size: 15px; margin: 0 0 6px; color: #1e3a8a;">What are the best smart kitchen gadgets to save cooking time in 2026?</h3>
@@ -64,6 +70,11 @@
     <div style="margin-bottom: 16px;">
         <h3 style="font-size: 15px; margin: 0 0 6px; color: #1e3a8a;">Is a 2-in-1 glass olive oil sprayer good for air fryers?</h3>
         <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.6;">Yes, a leak-proof 2-in-1 olive oil sprayer and dispenser delivers an even fine mist over food, making it ideal for healthy air fryer cooking, baking, grilling, and salads with minimal oil.</p>
+    </div>
+
+    <div style="margin-bottom: 16px;">
+        <h3 style="font-size: 15px; margin: 0 0 6px; color: #1e3a8a;">How do 3+ Bundle Deals and Flash Super Deals save money on kitchen tools?</h3>
+        <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.6;">Bundle Deals allow shoppers to pick 3 or more top-rated kitchen gadgets together at up to 60% off with free fast shipping, making it the most cost-effective way to upgrade a modern kitchen.</p>
     </div>
 
     <div>
@@ -78,57 +89,13 @@
 <script>
 const ADMITAD_LINK = "https://rzekl.com" + "/g/" + "1e8d114494c897ca0dfc16525dc3e8/";
 const IMG_CDN = "https://ae01" + ".alicdn.com" + "/kf/";
+
 const products = [
-  // المنتج 1 (k1): قطاعة الخضروات الكهربائية اللاسلكية
+  // --- الممرات الإجبارية والتخفيضات الكبرى (Hot Deals & Bundles) ---
+  { category: "deals", hot: true, img: "k1.jpg", title: "🔥 Pick 3 & Save Bundle Deals (Up to 60% OFF)", desc: "Choose any 3+ best-selling kitchen & home gadgets with extra bundle discounts and free shipping.", price: "From €1.99", rating: "★ 4.9 (100,000+ Orders)", store: "🔥 Bundle Gateway", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/ssr/300000512/BundleDeals") },
+  { category: "deals", hot: true, img: "k2.jpg", title: "⚡ Daily Flash Super Deals (Up to 70% OFF)", desc: "Limited-time flash discounts on top-rated kitchen appliances, smart home tech, and daily essentials.", price: "Up to -70%", rating: "★ 4.9 (Top Ranked Deals)", store: "⚡ Super Deals", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/ssr/300000512/SuperDeals") },
+
+  // --- منتجات المطبخ الذكي (Smart Kitchen) ---
   { category: "kitchen", img: "k1.jpg", title: "Wireless Electric Vegetable Chopper", desc: "USB rechargeable mini garlic & veggie cutter for fast meal prep", price: "€14.90", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-wireless-electric-vegetable-chopper.html?SortType=total_tranpro_desc") },
-
-  // المنتج 2 (k2): بخاخ زيت الزيتون الزجاجي 2 في 1
   { category: "kitchen", img: "k2.jpg", title: "2-in-1 Glass Olive Oil Sprayer & Dispenser", desc: "Leak-proof fine mist oil bottle ideal for air fryer, baking & salads", price: "€11.50", rating: "★ 4.9 (10,000+ Sold)", store: "Best Seller", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-2-in-1-glass-olive-oil-sprayer.html?SortType=total_tranpro_desc") },
-
-  // المنتج 3 (k3): ميزان المطبخ الرقمي عالي الدقة
   { category: "kitchen", img: "k3.jpg", title: "High-Precision Digital Kitchen Food Scale", desc: "USB rechargeable stainless steel scale with LCD display for cooking & baking", price: "€13.99", rating: "★ 4.8 (5,000+ Sold)", store: "Top Rated", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-digital-kitchen-food-scale-rechargeable.html?SortType=total_tranpro_desc") },
-
-  // المنتج 4 (k4): مقياس حرارة الطعام الرقمي الفوري
-  { category: "kitchen", img: "k4.jpg", title: "Instant-Read Digital Meat Thermometer", desc: "Waterproof backlit food thermometer for BBQ, air fryer, grill & baking", price: "€10.99", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-instant-read-digital-meat-thermometer.html?SortType=total_tranpro_desc") },
-
-  // المنتج 5 (k5): جهاز تفريغ الهواء لحفظ الأطعمة (الرابط المباشر المعتمد)
-  { category: "kitchen", img: "k5.jpg", title: "Dual Pump Automatic Vacuum Food Sealer", desc: "Keeps meat, vegetables, and dry goods fresh up to 5x longer without freezer burn", price: "€54.00", rating: "★ 4.9 (5,000+ Sold)", store: "Best Seller", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/item/1005013820677156.html") },
-
-  // المنتج 6 (k6): جهاز تقطيع وتقشير الخضروات متعدد الوظائف
-  { category: "kitchen", img: "k6.jpg", title: "Multifunctional Vegetable Slicer & Mandoline Cutter", desc: "Safe stainless steel chopper & grater with container for effortless salad prep", price: "€18.50", rating: "★ 4.8 (10,000+ Sold)", store: "Best Seller", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-multifunctional-vegetable-slicer-chopper.html?SortType=total_tranpro_desc") },
-
-  // باقي منتجات المنزل والسيارة والتقنية
-  { category: "home", title: "Cordless Wet & Dry Smart Floor Washer", desc: "Self-cleaning cordless vacuum mop with hot wash drying and edge-to-edge cleaning.", price: "€268.26", rating: "★ 4.8 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "S0cff2fbt66d6458a927fcf300fbode3al.jpg_480x480q75.jpg", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-cordless-wet-dry-smart-floor-washer.html?SortType=total_tranpro_desc") },
-  { category: "home", title: "Pure Sine Wave Power Inverter (12V/24V to 220V)", desc: "Heavy-duty portable power converter for home backup, solar systems, and camping.", price: "€63.05", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "S3dee504f399748f3908332b25fcb64dbp.jpg_480x480q75.jpg", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-pure-sine-wave-power-inverter-220v.html?SortType=total_tranpro_desc") },
-  { category: "car", title: "4-in-1 Car Jump Starter & Air Compressor", desc: "Portable 12V emergency battery booster with digital tire inflator and LED flashlight.", price: "€47.00", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "Sdcaffd65892d4e78a98c032a85aaa3cen.jpg_480x480q75.jpg", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-car-jump-starter-air-compressor.html?SortType=total_tranpro_desc") },
-  { category: "tech", title: "Waterproof Helmet Bluetooth Intercom Headset", desc: "Long-range group communication system with clear noise-cancelling stereo audio.", price: "€30.41", rating: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", img: IMG_CDN + "S0c9e2ad19a574097a18a8338e2e0764ao.jpg_480x480q75.jpg", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/w/wholesale-motorcycle-helmet-bluetooth-intercom.html?SortType=total_tranpro_desc") }
-];
-function render(cat) {
-    const list = cat === 'ALL' ? products : products.filter(p => p.cat === cat);
-    document.getElementById('grid').innerHTML = list.map(p =>
-        '<div class="card">' +
-            '<img src="' + p.img + '" alt="' + p.title + '" loading="lazy">' +
-            '<div class="card-body">' +
-                '<span class="store-tag">' + p.store + '</span>' +
-                '<div class="rating">' + p.rating + '</div>' +
-                '<h3 class="card-title">' + p.title + '</h3>' +
-                '<p class="card-desc">' + p.desc + '</p>' +
-            '</div>' +
-            '<div class="card-footer">' +
-                '<span class="price">' + p.price + '</span>' +
-                '<a href="' + p.url + '" target="_blank" rel="nofollow noopener" class="buy-btn">View Deal →</a>' +
-            '</div>' +
-        '</div>'
-    ).join('');
-}
-
-function filterItems(cat, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    render(cat);
-}
-
-render('ALL');
-</script>
-</body>
-</html>
