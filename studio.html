@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartKitchenKits Studio | لوحة الإدارة</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 16px; }
+    .container { max-width: 500px; margin: 0 auto; }
+    
+    /* شاشة القفل */
+    #lockScreen {
+      position: fixed; inset: 0; background: #0f172a; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lock-box {
+      background: #1e293b; padding: 28px; border-radius: 16px; width: 100%; max-width: 340px;
+      text-align: center; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .lock-box input {
+      width: 100%; padding: 14px; font-size: 22px; text-align: center; letter-spacing: 6px;
+      border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; margin: 16px 0;
+    }
+
+    /* الترويسة */
+    .header {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a); padding: 18px; border-radius: 16px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    }
+    .badge { background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; border: 1px solid #10b981; }
+
+    /* البطاقات */
+    .card { background: #1e293b; border-radius: 16px; padding: 18px; margin-bottom: 16px; border: 1px solid #334155; }
+    .card h3 { margin: 0 0 12px 0; color: #60a5fa; font-size: 16px; }
+    
+    label { display: block; font-size: 13px; color: #cbd5e1; margin: 12px 0 6px; }
+    input, select, textarea {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #475569;
+      background: #0f172a; color: #fff; font-size: 14px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #3b82f6; }
+    .ltr { direction: ltr; text-align: left; }
+
+    /* الأزرار */
+    button {
+      width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 15px;
+      font-weight: bold; cursor: pointer; margin-top: 12px; transition: 0.2s;
+    }
+    .btn-blue { background: #2563eb; color: white; }
+    .btn-green { background: #10b981; color: white; }
+    .btn-purple { background: #7c3aed; color: white; }
+    .btn-gray { background: #334155; color: #e2e8f0; }
+    button:active { transform: scale(0.98); }
+
+    .result-box {
+      background: #020617; border: 1px dashed #3b82f6; padding: 12px; border-radius: 10px;
+      font-family: monospace; font-size: 12px; color: #38bdf8; word-break: break-all; margin-top: 12px; direction: ltr; text-align: left;
+    }
+    .status { font-size: 13px; color: #34d399; margin-top: 8px; text-align: center; display: none; }
+  </style>
+</head>
+<body>
+
+<!-- شاشة القفل السري -->
+<div id="lockScreen">
+  <div class="lock-box">
+    <div style="font-size: 36px;">🔐</div>
+    <h2 style="margin: 10px 0 5px;">SmartKitchenKits</h2>
+    <p style="color: #94a3b8; font-size: 13px; margin: 0;">أدخل رمز الدخول للمتابعة</p>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="6" placeholder="••••">
+    <button class="btn-blue" onclick="unlock()">دخول</button>
+    <p id="pinError" style="color: #f87171; font-size: 13px; display: none; margin-top: 10px;">الرمز غير صحيح!</p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- الترويسة -->
+  <div class="header">
+    <div>
+      <h2 style="margin: 0; font-size: 18px;">SmartKitchenKits 🍳</h2>
+      <span style="font-size: 12px; color: #bfdbfe;">Studio Pro • Online Mode</span>
+    </div>
+    <span class="badge">● Online Ready</span>
+  </div>
+
+  <!-- الخطوة 1: استخراج رقم المنتج -->
+  <div class="card">
+    <h3>1. استخراج رقم المنتج تلقائياً</h3>
+    <label>الصق رابط AliExpress الطويل أو نص المشاركة هنا:</label>
+    <textarea id="rawUrl" rows="2" class="ltr" placeholder="https://aliexpress.com..."></textarea>
+    <button class="btn-blue" onclick="extractId()">⚡ استخراج رقم المنتج (Item ID)</button>
+    <div id="extractMsg" class="status"></div>
+  </div>
+
+  <!-- الخطوة 2: بيانات المنتج -->
+  <div class="card">
+    <h3>2. بيانات المنتج للمتجر</h3>
+    
+    <label>التصنيف (Category)</label>
+    <select id="category">
+      <option value="kitchen">Kitchen (المطبخ الذكي)</option>
+      <option value="home">Smart Home (المنزل الذكي)</option>
+      <option value="tech">Gadgets & Tech (تقنية)</option>
+      <option value="travel">Car & Travel (السيارة والسفر)</option>
+    </select>
+
+    <label>اسم ملف الصورة في GitHub</label>
+    <input type="text" id="imgName" class="ltr" value="k2.jpg" placeholder="k2.jpg">
+
+    <label>اسم المنتج بالإنجليزية (Title)</label>
+    <input type="text" id="title" class="ltr" placeholder="2-in-1 Glass Olive Oil Sprayer">
+
+    <label>وصف تسويقي قصير بالإنجليزية (Description)</label>
+    <input type="text" id="desc" class="ltr" placeholder="Leak-proof fine mist dispenser for air fryer & cooking">
+
+    <label>السعر (Price)</label>
+    <input type="text" id="price" class="ltr" value="€12.99">
+
+    <label>التقييم والمبيعات (Rating)</label>
+    <input type="text" id="rating" class="ltr" value="★ 4.9 (10,000+ Sold)">
+
+    <label>شارة المتجر (Store Tag)</label>
+    <select id="tag" class="ltr">
+      <option value="AliExpress Choice">AliExpress Choice</option>
+      <option value="Top Rated">Top Rated</option>
+      <option value="Best Seller">Best Seller</option>
+    </select>
+
+    <label>رقم المنتج المستخرج (Item ID)</label>
+    <input type="text" id="itemId" class="ltr" placeholder="100500xxxxxxxxxx">
+
+    <button class="btn-green" onclick="generateCode()">➕ توليد سطر الكود للمتجر</button>
+
+    <div id="outputArea" style="display: none;">
+      <div class="result-box" id="codeOutput"></div>
+      <button class="btn-purple" onclick="copyCode()">📋 نسخ الكود الجاهز</button>
+      <div id="copyMsg" class="status">✅ تم النسخ! الصقه الآن في index.html</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // الرمز السري للدخول (يمكنك تغييره من هنا)
+  const SECRET_PIN = "2026";
+
+  // التحقق من الجلسة السابقة
+  if (sessionStorage.getItem("skk_unlocked") === "true") {
+    document.getElementById("lockScreen").style.display = "none";
+  }
+
+  function unlock() {
+    const val = document.getElementById("pinInput").value.trim();
+    if (val === SECRET_PIN) {
+      sessionStorage.setItem("skk_unlocked", "true");
+      document.getElementById("lockScreen").style.display = "none";
+    } else {
+      document.getElementById("pinError").style.display = "block";
+    }
+  }
+
+  // استخراج رقم المنتج من أي رابط طويل
+  function extractId() {
+    const text = document.getElementById("rawUrl").value;
+    const msg = document.getElementById("extractMsg");
+    // البحث عن رقم طويل مكون من 12 إلى 18 رقماً أو قبل .html
+    const match = text.match(/\/item\/(\d+)\.html/) || text.match(/(\d{12,18})/);
+    
+    msg.style.display = "block";
+    if (match && match[1]) {
+      document.getElementById("itemId").value = match[1];
+      msg.style.color = "#34d399";
+      msg.innerText = "✅ تم استخراج الرقم بنجاح: " + match[1];
+    } else {
+      msg.style.color = "#f87171";
+      msg.innerText = "⚠️ لم يُعثر على رقم المنتج! تأكد من فتح الرابط في المتصفح المتخفي ونسخ الرابط الطويل.";
+    }
+  }
+
+  // توليد السطر البرمجي المطابق لمتجرك
+  function generateCode() {
+    const cat = document.getElementById("category").value;
+    const img = document.getElementById("imgName").value.trim() || "k1.jpg";
+    const title = document.getElementById("title").value.trim().replace(/"/g, '\\"');
+    const desc = document.getElementById("desc").value.trim().replace(/"/g, '\\"');
+    const price = document.getElementById("price").value.trim();
+    const rating = document.getElementById("rating").value.trim();
+    const tag = document.getElementById("tag").value;
+    const id = document.getElementById("itemId").value.trim();
+
+    if (!title || !id) {
+      alert("يرجى إدخال اسم المنتج ورقمه (Item ID) أولاً.");
+      return;
+    }
+
+    const codeLine = `{ category: "${cat}", img: "${img}", title: "${title}", desc: "${desc}", price: "${price}", rating: "${rating}", tag: "${tag}", link: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/item/${id}.html") },`;
+
+    document.getElementById("codeOutput").innerText = codeLine;
+    document.getElementById("outputArea").style.display = "block";
+    document.getElementById("copyMsg").style.display = "none";
+  }
+
+  function copyCode() {
+    const code = document.getElementById("codeOutput").innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      document.getElementById("copyMsg").style.display = "block";
+    });
+  }
+</script>
+</body>
+</html>
