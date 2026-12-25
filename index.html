@@ -78,3 +78,16 @@ const products = [
 function render(cat) {
   const list = cat === 'ALL' ? products : products.filter(p => p.category === cat);
   document.getElementById('grid').innerHTML = list.map(p =>
+    `<div class="card"><img src="${p.img}" alt="${p.title}" loading="lazy"><div class="body"><span class="tag${p.hot ? ' hot' : ''}">${p.store}</span><div class="rate">${p.rate}</div><h3 class="title">${p.title}</h3><p class="desc">${p.desc}</p></div><div class="foot"><span class="price">${p.price}</span><a href="${p.url}" target="_blank" rel="nofollow noopener" class="btn${p.hot ? ' hot' : ''}">View Deal →</a></div></div>`
+  ).join('');
+}
+function filterItems(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render(cat);
+}
+render('ALL');
+</script>
+</body>
+</html>
+
