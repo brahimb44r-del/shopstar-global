@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SmartKitchenKits | Smart Kitchen, Home & AI Software Deals</title>
-<meta name="description" content="Top-rated smart kitchen tools, home appliances, and AI creator software deals.">
+<meta name="description" content="Top-rated smart kitchen tools, home appliances, flash bundle deals, and AI creator software.">
 <meta name="google-site-verification" content="CXkvh_Bg54P5RQMgWfxpoq7et-svj_dbWq4mAFNKA" />
 <meta name="verify-admitad" content="47ce7730-164d-414b-8aae-da2b1c277d5d" />
 <meta name="mitgo-verification" content="ff8271fd-afe1-4ead-a36a-5d29eb46a23e" />
@@ -49,41 +49,32 @@ footer { text-align: center; padding: 20px; font-size: 12px; color: #64748b; bor
 <main class="container"><div class="grid" id="grid"></div></main>
 <section class="faq">
 <h2 style="margin-top:0;font-size:19px">Smart Kitchen & Deals FAQ</h2>
-<p style="font-size:13px;color:#475569"><strong>Best time-saving kitchen tools:</strong> Wireless USB electric choppers, vacuum food sealers, and digital kitchen scales cut meal prep time while keeping groceries fresh up to 5x longer.</p>
-<p style="font-size:13px;color:#475569;margin-bottom:0"><strong>Air fryer essentials:</strong> A leak-proof 2-in-1 glass olive oil sprayer delivers an even fine mist for healthy air frying, baking, and grilling.</p>
+<p style="font-size:13px;color:#475569"><strong>Best time-saving kitchen tools:</strong> Wireless USB electric choppers, dual-pump vacuum food sealers, and high-precision digital kitchen scales cut meal prep time while keeping groceries fresh up to 5x longer.</p>
+<p style="font-size:13px;color:#475569"><strong>Air fryer & BBQ essentials:</strong> A leak-proof 2-in-1 glass olive oil sprayer delivers an even fine mist for healthy air frying, while an instant-read TP300 digital probe thermometer guarantees accurate cooking temperatures.</p>
+<p style="font-size:13px;color:#475569;margin-bottom:0"><strong>Best AI tools for content creators:</strong> Wondershare Filmora and PDFelement streamline video editing, social media shorts creation, and smart document workflows.</p>
 </section>
 <footer><p><strong>Affiliate Disclosure:</strong> SmartKitchenKits earns commissions on qualifying purchases at no extra cost to you. © 2026 SmartKitchenKits.</p></footer>
 <script>
 const ADMITAD_LINK = "https://rzekl.com" + "/g/" + "1e8d114494c897ca0dfc16525dc3e8/";
-const svgCard = (bg, fg, icon, name, sub) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://w3.org' width='400' height='200'><rect width='400' height='200' fill='${bg}'/><text x='50%' y='44%' dominant-baseline='middle' text-anchor='middle' fill='${fg}' font-family='sans-serif' font-size='26' font-weight='bold'>${icon} ${name}</text><text x='50%' y='68%' dominant-baseline='middle' text-anchor='middle' fill='#e2e8f0' font-family='sans-serif' font-size='14'>${sub}</text></svg>`);
+const SVG_NS = "http://" + "www.w3.org/2000/svg";
+const svgCard = (bg, fg, icon, name, sub) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='${SVG_NS}' width='400' height='200'><rect width='400' height='200' fill='${bg}'/><text x='50%' y='44%' dominant-baseline='middle' text-anchor='middle' fill='${fg}' font-family='sans-serif' font-size='26' font-weight='bold'>${icon} ${name}</text><text x='50%' y='68%' dominant-baseline='middle' text-anchor='middle' fill='#e2e8f0' font-family='sans-serif' font-size='14'>${sub}</text></svg>`);
 const aliItem = id => ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + "/item/" + id + ".html");
 const aliCat = path => ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://aliexpress.com" + path);
+const wsPage = path => ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://www.wondershare.com" + path);
 
 const products = [
-  { category: "kitchen", img: "k1.jpg", title: "Wireless Electric Garlic & Veggie Chopper", desc: "USB rechargeable mini food processor with stainless blades for quick prep.", price: "€14.90", rate: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", url: aliItem("1005009384210713") },
-  { category: "kitchen", img: "k2.jpg", title: "2-in-1 Glass Olive Oil Sprayer & Dispenser", desc: "Leak-proof fine mist oil bottle ideal for air fryers, salads, and grilling.", price: "€11.50", rate: "★ 4.9 (10,000+ Sold)", store: "Best Seller", url: aliItem("1005007549831920") },
-  { category: "kitchen", img: "k3.jpg", title: "High-Precision Digital Kitchen Food Scale", desc: "USB rechargeable stainless steel scale with backlit LCD for baking & cooking.", price: "€13.99", rate: "★ 4.8 (5,000+ Sold)", store: "Top Rated", url: aliItem("1005006824190531") },
-  { category: "kitchen", img: "k4.jpg", title: "Portable USB Juicer & Smoothie Blender", desc: "6-blade cordless personal blender cup for fresh smoothies and shakes anywhere.", price: "€16.99", rate: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", url: aliItem("1005007193846210") },
+  { category: "kitchen", img: "k1.jpg", title: "Wireless Electric Garlic & Veggie Chopper", desc: "USB rechargeable mini food processor with stainless blades for quick prep.", price: "€11.20", rate: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", url: aliItem("1005009384210713") },
+  { category: "kitchen", img: "k2.jpg", title: "2-in-1 Glass Olive Oil Sprayer & Dispenser", desc: "Leak-proof fine mist oil bottle ideal for air fryers, salads, and grilling.", price: "€9.90", rate: "★ 4.8 (10,000+ Sold)", store: "Best Seller", url: aliItem("1005010044196353") },
+  { category: "kitchen", img: "k3.jpg", title: "High-Precision Digital Kitchen Food Scale", desc: "USB rechargeable stainless steel scale (10kg/1g) with backlit LCD for baking & cooking.", price: "€11.45", rate: "★ 4.8 (5,000+ Sold)", store: "Top Rated", url: aliItem("1005012308586327") },
+  { category: "kitchen", img: "k4.jpg", title: "Portable USB Juicer & Smoothie Blender (380ml)", desc: "6-blade cordless personal blender cup for fresh smoothies and shakes anywhere.", price: "€13.90", rate: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", url: aliItem("1005010510364368") },
   { category: "kitchen", img: "k5.jpg", title: "Dual Pump Automatic Vacuum Food Sealer", desc: "Preserves meat, veggies, and dry goods up to 5x longer without freezer burn.", price: "€54.00", rate: "★ 4.9 (5,000+ Sold)", store: "Best Seller", url: aliItem("1005013820677156") },
-  { category: "kitchen", img: "k6.jpg", title: "Multifunctional Vegetable Slicer & Cutter", desc: "Safe stainless steel mandoline chopper & grater with storage container.", price: "€18.50", rate: "★ 4.8 (10,000+ Sold)", store: "Best Seller", url: aliItem("1005006948271504") },
+  { category: "kitchen", img: "k6.jpg", title: "TP300 Instant Read Digital Meat Thermometer", desc: "Fast 3-second accurate probe thermometer for BBQ, steak, baking, and oil frying.", price: "€5.80", rate: "★ 4.8 (10,000+ Sold)", store: "Best Seller", url: aliItem("1005010041216879") },
   { category: "deals", hot: true, img: svgCard("#991b1b", "#fef08a", "🔥", "Pick 3+ Bundle Deals", "Save up to 60% + Free Choice Shipping"), title: "Pick 3 & Save Bundle Deals (Up to 60% OFF)", desc: "Combine any 3+ best-selling kitchen & home gadgets with extra bundle discounts.", price: "From €1.99", rate: "★ 4.9 (100,000+ Orders)", store: "🔥 Bundle Gateway", url: aliCat("/ssr/300000512/BundleDeals") },
   { category: "deals", hot: true, img: svgCard("#b45309", "#ffffff", "⚡", "Daily Flash Super Deals", "Limited-Time Discounts Up to 70% OFF"), title: "Daily Flash Super Deals (Up to 70% OFF)", desc: "Verified daily flash discounts on smart kitchen appliances and home essentials.", price: "Up to -70%", rate: "★ 4.9 (Top Ranked)", store: "⚡ Super Deals", url: aliCat("/ssr/300000512/SuperDeals") },
-  { category: "software", img: svgCard("#0f172a", "#38bdf8", "🎬", "Filmora AI Editor", "Wondershare Official • Win & Mac"), title: "Wondershare Filmora AI Video Editor", desc: "AI-powered video editing software for YouTube, TikTok, and cooking creators.", price: "Free Trial / €49.99", rate: "★ 4.8 (30%-50% Commission)", store: "Wondershare Official", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://wondershare.com") },
-  { category: "software", img: svgCard("#1e3a8a", "#93c5fd", "📄", "PDFelement AI Pro", "Wondershare Official • PC & Mobile"), title: "Wondershare PDFelement Pro Editor", desc: "Smart AI PDF editor, converter, OCR scanner, and e-signature suite.", price: "Free Trial / €79.99", rate: "★ 4.8 (30%-50% Commission)", store: "Wondershare Official", url: ADMITAD_LINK + "?ulp=" + encodeURIComponent("https://wondershare.com") }
+  { category: "software", img: svgCard("#0f172a", "#38bdf8", "🎬", "Filmora AI Editor", "Wondershare Official • Win & Mac"), title: "Wondershare Filmora AI Video Editor", desc: "AI-powered video editing software for YouTube, TikTok, and cooking creators.", price: "Free Trial / €49.99", rate: "★ 4.8 (Official Creator Suite)", store: "Wondershare Official", url: wsPage("/products/filmora-video-editor.html") },
+  { category: "software", img: svgCard("#1e3a8a", "#93c5fd", "📄", "PDFelement AI Pro", "Wondershare Official • PC & Mobile"), title: "Wondershare PDFelement Pro Editor", desc: "Smart AI PDF editor, converter, OCR scanner, and e-signature suite.", price: "Free Trial / €79.99", rate: "★ 4.8 (Official PDF Suite)", store: "Wondershare Official", url: wsPage("/products/pdf-editor.html") }
 ];
 
 function render(cat) {
   const list = cat === 'ALL' ? products : products.filter(p => p.category === cat);
   document.getElementById('grid').innerHTML = list.map(p =>
-    `<div class="card"><img src="${p.img}" alt="${p.title}" loading="lazy"><div class="body"><span class="tag${p.hot ? ' hot' : ''}">${p.store}</span><div class="rate">${p.rate}</div><h3 class="title">${p.title}</h3><p class="desc">${p.desc}</p></div><div class="foot"><span class="price">${p.price}</span><a href="${p.url}" target="_blank" rel="nofollow noopener" class="btn${p.hot ? ' hot' : ''}">View Deal →</a></div></div>`
-  ).join('');
-}
-function filterItems(cat, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  render(cat);
-}
-render('ALL');
-</script>
-</body>
-</html>
