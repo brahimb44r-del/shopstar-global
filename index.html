@@ -41,8 +41,8 @@ footer { text-align: center; padding: 20px; font-size: 12px; color: #64748b; bor
 <header><h1>🍳 SmartKitchenKits</h1><span style="font-size:12px">Verified Global Deals</span></header>
 <section class="hero"><h2>Smart Kitchen Gadgets & Modern Home Deals</h2><p>Curated kitchen tools, flash bundle offers, and creator AI software with worldwide access.</p></section>
 <div class="filters">
-<button class="filter-btn active" onclick="filterItems('ALL', this)">All Deals (10)</button>
-<button class="filter-btn" onclick="filterItems('kitchen', this)">Smart Kitchen (6)</button>
+<button class="filter-btn active" onclick="filterItems('ALL', this)">All Deals (11)</button>
+<button class="filter-btn" onclick="filterItems('kitchen', this)">Smart Kitchen (7)</button>
 <button class="filter-btn" onclick="filterItems('deals', this)">🔥 Hot Bundles (2)</button>
 <button class="filter-btn" onclick="filterItems('software', this)">💻 AI Software (2)</button>
 </div>
@@ -67,6 +67,7 @@ const products = [
   { category: "kitchen", img: "k2.jpg", title: "2-in-1 Glass Olive Oil Sprayer & Dispenser", desc: "Leak-proof fine mist oil bottle ideal for air fryers, salads, and grilling.", price: "€9.90", rate: "★ 4.8 (10,000+ Sold)", store: "Best Seller", url: aliItem("1005010044196353") },
   { category: "kitchen", img: "k3.jpg", title: "High-Precision Digital Kitchen Food Scale", desc: "USB rechargeable stainless steel scale (10kg/1g) with backlit LCD for baking & cooking.", price: "€11.45", rate: "★ 4.8 (5,000+ Sold)", store: "Top Rated", url: aliItem("1005012308586327") },
   { category: "kitchen", img: "k4.jpg", title: "Portable USB Juicer & Smoothie Blender (380ml)", desc: "6-blade cordless personal blender cup for fresh smoothies and shakes anywhere.", price: "€13.90", rate: "★ 4.9 (10,000+ Sold)", store: "AliExpress Choice", url: aliItem("1005010510364368") },
+  { category: "kitchen", img: "k7.jpg", title: "5-in-1 Multifunctional Vegetable Chopper & Mandoline Slicer", desc: "Heavy-duty handheld dicer, slicer & grater with stainless blades and clear container for fast meal prep.", price: "€6.20", rate: "★ 4.6 (10,000+ Sold)", store: "AliExpress Choice", url: aliItem("1005012680662291") },
   { category: "kitchen", img: "k5.jpg", title: "Dual Pump Automatic Vacuum Food Sealer", desc: "Preserves meat, veggies, and dry goods up to 5x longer without freezer burn.", price: "€54.00", rate: "★ 4.9 (5,000+ Sold)", store: "Best Seller", url: aliItem("1005013820677156") },
   { category: "kitchen", img: "k6.jpg", title: "TP300 Instant Read Digital Meat Thermometer", desc: "Fast 3-second accurate probe thermometer for BBQ, steak, baking, and oil frying.", price: "€5.80", rate: "★ 4.8 (10,000+ Sold)", store: "Best Seller", url: aliItem("1005010041216879") },
   { category: "deals", hot: true, img: svgCard("#991b1b", "#fef08a", "🔥", "Pick 3+ Bundle Deals", "Save up to 60% + Free Choice Shipping"), title: "Pick 3 & Save Bundle Deals (Up to 60% OFF)", desc: "Combine any 3+ best-selling kitchen & home gadgets with extra bundle discounts.", price: "From €1.99", rate: "★ 4.9 (100,000+ Orders)", store: "🔥 Bundle Gateway", url: aliCat("/ssr/300000512/BundleDeals") },
